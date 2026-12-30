@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>GTT · Gestión de Termografías de Tableros</title>
 <meta name="application-name" content="GTT">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=1.2.2">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22gHot%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFF2B0%22/%3E%3Cstop%20offset%3D%22.28%22%20stop-color%3D%22%23FFC23D%22/%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23F26B21%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C2362B%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23fff%22/%3E%3Cg%20class%3D%22lgbox%22%3E%3Crect%20x%3D%22118%22%20y%3D%2270%22%20width%3D%22276%22%20height%3D%22372%22%20rx%3D%2234%22%20fill%3D%22%230B6E5E%22/%3E%3Crect%20x%3D%22118%22%20y%3D%2270%22%20width%3D%22276%22%20height%3D%2252%22%20rx%3D%2226%22%20fill%3D%22%230A4F47%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22140%22%20width%3D%22228%22%20height%3D%22196%22%20rx%3D%2218%22%20fill%3D%22%230A3F3C%22/%3E%3Ccircle%20class%3D%22lghot%22%20cx%3D%22256%22%20cy%3D%22238%22%20r%3D%2298%22%20fill%3D%22url%28%23gHot%29%22/%3E%3Cpath%20d%3D%22M270%20176l-46%2070h32l-12%2054%2048-72h-33z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M160%20184v-26h26M352%20184v-26h-26M160%20292v26h26M352%20292v26h-26%22%20fill%3D%22none%22%20stroke%3D%22%232FB8A3%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%22226%22%20y%3D%2290%22%20width%3D%2260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22412%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2266%22%20letter-spacing%3D%226%22%20fill%3D%22%23fff%22%3EGTT%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -2443,7 +2443,7 @@ re2js/build/index.js:
    GTT · Gestión de Termografías de Tableros
    Un solo archivo HTML, funciona sin Internet. Estética y mecánicas de GSA.
    ===================================================================== */
-const VER = '1.2.1';
+const VER = '1.2.2';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const U = {
   esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
