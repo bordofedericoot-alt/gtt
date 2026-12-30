@@ -2443,7 +2443,7 @@ re2js/build/index.js:
    GTT · Gestión de Termografías de Tableros
    Un solo archivo HTML, funciona sin Internet. Estética y mecánicas de GSA.
    ===================================================================== */
-const VER = '1.2.0';
+const VER = '1.2.1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const U = {
   esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
@@ -3454,15 +3454,16 @@ const Nube = {
   guardarM() { return DB.set('kv', 'nube', Nube.m); },
   async init() {
     if (Nube.auth) return; if (!window.FBSDK) { const src = $('#fbsdk'); if (!src) throw new Error('Falta el componente de Firebase.'); const s = document.createElement('script'); s.textContent = src.textContent; document.head.appendChild(s); s.remove(); }
-    let cfg = FB_INCLUIDA; if (/^https?:$/.test(location.protocol)) { try { const r = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' }); Nube.hora(r); if (r.ok) { const j = await r.json(); if (j && j.firebase && j.firebase.apiKey && j.firebase.projectId) cfg = j.firebase; } } catch (_) { } }
+    let cfg = FB_INCLUIDA; if (/^https?:$/.test(location.protocol)) { try { const r = await fetch('config.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.firebase && j.firebase.apiKey && j.firebase.projectId) cfg = j.firebase; } } catch (_) { } }
     const F = Nube.F = window.FBSDK, app = (F.getApps() || []).find(a => a.name === 'gtt') || F.initializeApp(cfg, 'gtt'); Nube.proy = cfg.projectId;
     try { Nube.auth = F.initializeAuth(app, { persistence: [F.indexedDBLocalPersistence, F.browserLocalPersistence], popupRedirectResolver: F.browserPopupRedirectResolver }); } catch (_) { Nube.auth = F.getAuth(app); }
     Nube.db = F.initializeFirestore(app, { localCache: F.memoryLocalCache(), ignoreUndefinedProperties: true });
     await new Promise(ok => { F.onAuthStateChanged(Nube.auth, u => { Nube.user = u || null; ok(); }, () => ok()); setTimeout(ok, 4000); });
     try { const r = await F.getRedirectResult(Nube.auth); if (r && r.user) Nube.user = r.user; } catch (e) { Nube.err = Nube.texto(e); } Nube.listo = true;
   },
-  /* Si la fecha del equipo está mal por más de 5 minutos, GTT usa la hora del servidor: una fecha equivocada podría hacer que un dato viejo le gane a uno nuevo */
-  hora(r) { const d = Date.parse(r.headers.get('date') || ''); if (!d) return; const x = d - Date.now(); U.df = Math.abs(x) > 3e5 ? x : 0; Nube.hT = Date.now(); },
+  /* Si la fecha del equipo está mal por más de 5 minutos, GTT usa la hora correcta: una fecha equivocada podría hacer que un dato viejo le gane a uno nuevo.
+     La hora sale del comprobante de sesión que Google emite en ese instante. La del servidor de la página no sirve: informa cuándo se publicó el archivo. */
+  async hora() { const u = Nube.user; if (!u || !u.getIdTokenResult || (Nube.hT && performance.now() - Nube.hT < 18e5)) return; Nube.hT = performance.now() || 1; try { const a = Date.now(), t = await Nube.lim(u.getIdTokenResult(true), 12000), b = Date.now(), d = Date.parse(t.issuedAtTime) - a; if (!isFinite(d) || b - a > 15000) return; U.df = Math.abs(d) > 3e5 ? d : 0; } catch (_) { Nube.hT = 0; } },
   async entrar() {
     await Nube.init(); if (navigator.onLine === false) throw new Error('Para entrar por primera vez hace falta Internet.'); const F = Nube.F, p = new F.GoogleAuthProvider(); try { p.setCustomParameters({ prompt: 'select_account' }); } catch (_) { }
     try { Nube.user = (await F.signInWithPopup(Nube.auth, p)).user; } catch (e) { if (['popup-blocked', 'operation-not-supported-in-this-environment'].includes(Nube.cod(e)) && /^https?:$/.test(location.protocol)) { await F.signInWithRedirect(Nube.auth, p); return false; } throw new Error(Nube.texto(e)); }
@@ -3543,7 +3544,7 @@ const Nube = {
   tick(forzar) {
     return Nube.enCola(async () => {
       if (!Ses.uid || navigator.onLine === false || esLocal() || Pest.fuera || Rep.roto) return; try {
-        await Nube.init(); if (Date.now() - (Nube.hT || 0) > 6e5 && /^https?:$/.test(location.protocol)) { Nube.hT = Date.now(); try { Nube.hora(await fetch('config.json?t=' + Date.now(), { cache: 'no-store' })); } catch (_) { } } if (!Nube.user || Nube.user.uid !== Ses.uid) { Nube.err = 'La sesión de Google se cerró. Salí y volvé a entrar para sincronizar.'; Nube.pintar(); return; } const hoy = U.dia(new Date()), toca = forzar || !Nube.m.ok || Nube.m.dia !== hoy || (Nube.ordenN || 0) > Nube.m.orden, enR = Ses.modo && cur().v === 'ronda' && !forzar;
+        await Nube.init(); if (!Nube.user || Nube.user.uid !== Ses.uid) { Nube.err = 'La sesión de Google se cerró. Salí y volvé a entrar para sincronizar.'; Nube.pintar(); return; } await Nube.hora(); const hoy = U.dia(new Date()), toca = forzar || !Nube.m.ok || Nube.m.dia !== hoy || (Nube.ordenN || 0) > Nube.m.orden, enR = Ses.modo && cur().v === 'ronda' && !forzar;
         if (toca && !enR) { if (Nube.diaP !== hoy || forzar) { if (!await Nube.permiso()) { Ses.modo = null; UI.st = [{ v: 'salas' }]; Layer.all(); render(true); return; } Nube.diaP = hoy; } const pri = !Nube.m.ok; await Nube.bajar(forzar === 'todo'); Nube.m.orden = Math.max(Nube.m.orden, Nube.ordenN || 0); await Nube.guardarM(); await Nube.subir(); if ((pri && !$$('.qf input').some(i => i.value && i.type !== 'radio')) || !Nube.ocupado()) render(); } else await Nube.subir();
         Nube.oir(); Copia.diaria();
       } catch (e) { Nube.err = Nube.texto(e); if (Nube.tipo(e) !== 'red') console.warn('nube', e); Nube.contar(); Nube.pintar(); if (forzar) throw e; }
