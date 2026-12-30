@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "GTT · Gestión de Termografías de Tableros",
+ "short_name": "GTT",
+ "description": "Rondas de termografía de tableros eléctricos. Funciona sin Internet.",
+ "lang": "es-AR",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#12373F",
+ "theme_color": "#12373F",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
