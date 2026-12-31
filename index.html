@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>GTT · Gestión de Termografías de Tableros</title>
 <meta name="application-name" content="GTT">
-<link rel="manifest" href="manifest.webmanifest?v=1.7.1">
+<link rel="manifest" href="manifest.webmanifest?v=1.7.2">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22gHot%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFF2B0%22/%3E%3Cstop%20offset%3D%22.28%22%20stop-color%3D%22%23FFC23D%22/%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23F26B21%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C2362B%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23fff%22/%3E%3Cg%20class%3D%22lgbox%22%3E%3Crect%20x%3D%22118%22%20y%3D%2270%22%20width%3D%22276%22%20height%3D%22372%22%20rx%3D%2234%22%20fill%3D%22%230B6E5E%22/%3E%3Crect%20x%3D%22118%22%20y%3D%2270%22%20width%3D%22276%22%20height%3D%2252%22%20rx%3D%2226%22%20fill%3D%22%230A4F47%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22140%22%20width%3D%22228%22%20height%3D%22196%22%20rx%3D%2218%22%20fill%3D%22%230A3F3C%22/%3E%3Ccircle%20class%3D%22lghot%22%20cx%3D%22256%22%20cy%3D%22238%22%20r%3D%2298%22%20fill%3D%22url%28%23gHot%29%22/%3E%3Cpath%20d%3D%22M270%20176l-46%2070h32l-12%2054%2048-72h-33z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M160%20184v-26h26M352%20184v-26h-26M160%20292v26h26M352%20292v26h-26%22%20fill%3D%22none%22%20stroke%3D%22%232FB8A3%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%22226%22%20y%3D%2290%22%20width%3D%2260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22412%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2266%22%20letter-spacing%3D%226%22%20fill%3D%22%23fff%22%3EGTT%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -739,12 +739,6 @@ a.btn{text-decoration:none}a.lkm{display:inline-flex;align-items:center;gap:.3re
 .selesp{height:7.5rem}.selb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(7.2rem + env(safe-area-inset-bottom));width:min(34rem,calc(100% - 1.6rem));background:var(--surf);border-radius:20px;box-shadow:0 14px 40px -10px rgba(0,0,0,.45);padding:.6rem .8rem .8rem;z-index:30}.selb>div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.92rem}.selb span{display:flex}.selb span button{border:0;background:none;color:var(--brand);font:inherit;font-weight:700;min-height:2.6rem;padding:0 .55rem;cursor:pointer}.selb .btn{width:100%}.selb .btn:disabled{opacity:.45}
 
 /* invitación por QR (como en GSA) */
-.nbchip{display:inline-flex;align-items:center;gap:.3rem;max-width:100%;margin-top:.18rem;padding:.12rem .55rem .12rem .4rem;border:0;border-radius:999px;font:inherit;font-size:.7rem;line-height:1.35;font-weight:600;letter-spacing:.01em;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nbchip[hidden]{display:none}
-.nbchip i{font-style:normal;font-size:.78rem;line-height:1}
-.nbchip span{overflow:hidden;text-overflow:ellipsis}
-.nbchip.ok i{color:#7CF0B0}.nbchip.warn{background:rgba(242,176,75,.24)}.nbchip.warn i{color:#FFD27A}
-.nbchip.bad{background:rgba(255,138,128,.26)}.nbchip.bad i{color:#FFB3AB}.nbchip.local{background:rgba(142,193,255,.22)}.nbchip.local i{color:#BFDCFF}
 .nbops,.nbl{list-style:none;margin:.4rem 0;padding:0;max-height:52vh;overflow:auto}
 .nbops li,.nbl li{padding:.55rem .1rem;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.35}
 .nbops li small,.nbl li small{display:block;color:var(--mut);font-size:.78rem;margin-top:.15rem;overflow-wrap:anywhere}
@@ -766,10 +760,11 @@ a.btn{text-decoration:none}a.lkm{display:inline-flex;align-items:center;gap:.3re
 .hbusr.admin{box-shadow:inset 0 0 0 2px #FFD27A}.hbusr.supervisor{box-shadow:inset 0 0 0 2px #7CF0B0}
 /* en el teléfono, el modo día/noche está en el menú de la cuenta: así entra el título completo */
 @media (max-width:599px){.hbtema{display:none}}@media (min-width:600px){.hbtm{display:none}}
+.nbchip.on{border:0;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="GTT · Gestión de Termografías de Tableros"><div class="spl-olas" aria-hidden="true"><svg class="o1" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 120 C150 60 300 180 450 120 S750 60 900 120 S1100 180 1200 120 V300 H0Z" fill="#2FB8A3"/></svg><svg class="o2" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150 C200 90 350 210 600 150 S1000 90 1200 150 V300 H0Z" fill="#9FE3D6"/></svg><svg class="o3" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 130 C180 80 380 190 600 130 S980 70 1200 130 V300 H0Z" fill="#2FB8A3"/></svg></div><div class="spl-glow" aria-hidden="true"></div><div class="spl-in"><div class="spl-ic"></div><div class="spl-name">GTT</div><div class="spl-sub">Gestión de Termografías de Tableros</div><div class="spl-ver">Tableros eléctricos · versión 1.7.1</div><div class="spl-bar"><i></i></div><div class="spl-msg on" id="splmsg" aria-live="polite">Inicializando GTT</div></div></div>
+<div id="splash" role="img" aria-label="GTT · Gestión de Termografías de Tableros"><div class="spl-olas" aria-hidden="true"><svg class="o1" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 120 C150 60 300 180 450 120 S750 60 900 120 S1100 180 1200 120 V300 H0Z" fill="#2FB8A3"/></svg><svg class="o2" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150 C200 90 350 210 600 150 S1000 90 1200 150 V300 H0Z" fill="#9FE3D6"/></svg><svg class="o3" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 130 C180 80 380 190 600 130 S980 70 1200 130 V300 H0Z" fill="#2FB8A3"/></svg></div><div class="spl-glow" aria-hidden="true"></div><div class="spl-in"><div class="spl-ic"></div><div class="spl-name">GTT</div><div class="spl-sub">Gestión de Termografías de Tableros</div><div class="spl-ver">Tableros eléctricos · versión 1.7.2</div><div class="spl-bar"><i></i></div><div class="spl-msg on" id="splmsg" aria-live="polite">Inicializando GTT</div></div></div>
 <div id="app"></div>
 <div id="layers"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2596,7 +2591,7 @@ re2js/build/index.js:
    GTT · Gestión de Termografías de Tableros
    Un solo archivo HTML, funciona sin Internet. Estética y mecánicas de GSA.
    ===================================================================== */
-const VER = '1.7.1';
+const VER = '1.7.2';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const U = {
   esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
@@ -3752,7 +3747,7 @@ const Nube = {
   cambios() { if (S.cfg.ejemplo || esLocal()) return []; const D = Nube.docs(); if (!Nube.m.h['base/maestro'] && !S.sectores.length && !S.tableros.length) delete D['base/maestro']; return Object.keys(D).filter(k => Nube.m.h[k] !== huella(D[k]) && !(k.startsWith('imagenes/') && !D[k] && !Nube.m.h[k]) && Nube.puede(k)).map(k => [k, D[k]]); },
   sucio() { clearTimeout(Nube.tm); Nube.tm = setTimeout(() => { Nube.contar(); Nube.tick(); }, 1500); },
   contar() { const a = Nube.nPend; Nube.nPend = Ses.uid ? Nube.cambios().length : 0; if (a !== Nube.nPend) Nube.pintar(); }, pintar() { $$('.nbchip').forEach(e => { e.outerHTML = Nube.chip(); }); const o = $('#nbst'); if (o) o.innerHTML = Nube.estadoTx(); },
-  chip: () => esLocal() ? '' : `<span class="nbchip ${Nube.nPend && !Nube.sub ? 'on' : ''}" title="Falta subir a la nube">${IC.up}</span>`,
+  chip: () => esLocal() ? '' : `<button class="nbchip ${Nube.nPend && !Nube.sub ? 'on' : ''}" data-a="faltaSubir" aria-label="Falta subir a la nube" title="Falta subir a la nube">${IC.up}</button>`,
   estadoTx() { return `${Nube.m.ult ? `Última actualización: ${U.fh(Nube.m.ult)}` : 'Todavía no se actualizó con la nube'}<br>${S.cfg.ejemplo ? 'Los datos de ejemplo no se suben' : Nube.nPend ? `Falta subir ${Nube.nPend} ${U.pl(Nube.nPend, 'cambio', 'cambios')}` : Nube.m.ok ? 'Todo subido' : 'Todavía no se subió nada'}${Nube.err ? `<br><b class="bad">${E(Nube.err)}</b>` : ''}`; },
   /* une dos listas por id: gana lo modificado último; lo eliminado después de modificado no vuelve */
   unir(a, b, bor) { const m = new Map(); a.concat(b).forEach(x => { const y = m.get(x.id); if (!y || (x.upd || '') > (y.upd || '')) m.set(x.id, x); }); return [...m.values()].filter(x => !(bor[x.id] && bor[x.id] > (x.upd || ''))); },
@@ -3864,6 +3859,7 @@ const Nube = {
 const VACIA = '{"m":[],"r":null}';
 A.google = async b => { b.disabled = true; try { const r = await Nube.entrar(); if (r) { await Busy.on('Trayendo los datos de la planta…'); try { await Nube.tick(Nube.m.ok ? true : 'todo'); } catch (e) { toast(Nube.texto(e), 'bad'); } finally { Busy.off(); } if (Ses.rol) await entrarListo(); } render(true); } catch (e) { b.disabled = false; toast(e.message || String(e), 'bad'); } };
 A.reintentar = async () => { await Busy.on('Consultando…'); try { await Nube.init(); if (Nube.user && await Nube.permiso()) { await Nube.tick(Nube.m.ok ? true : 'todo'); await entrarListo(); } else toast('Tu cuenta todavía no tiene permiso.'); } catch (e) { toast(Nube.texto(e), 'bad'); } finally { Busy.off(); } render(true); };
+A.faltaSubir = async () => { if (navigator.onLine === false) return toast('Hay datos sin subir. Están guardados en este equipo y se suben solos cuando haya Internet.'); toast('Subiendo lo que falta…'); try { await Nube.tick(); } catch (_) { } if (!Nube.nPend) toast('Todo subido', 'ok'); };
 A.otraCuenta = async () => { await Nube.salir(); render(true); };
 A.actTodos = async () => {
   if (navigator.onLine === false) return toast('Hace falta Internet para actualizar.', 'bad'); await Busy.on('Actualizando con la nube…'); try { await Nube.tick(true); await Nube.set('control/orden', { por: Ses.mail }); Nube.m.orden = Math.max(Nube.m.orden, Date.now()); await Nube.guardarM(); Sfx.exito(); toast('Todo al día. Los demás equipos reciben los cambios solos, en vivo.'); } catch (e) { toast(Nube.texto(e), 'bad'); } finally { Busy.off(); render(); }
